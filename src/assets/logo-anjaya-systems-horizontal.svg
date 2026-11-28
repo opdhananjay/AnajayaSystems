@@ -1,0 +1,30 @@
+<svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Complete Logotype: Icon + Text for websites and marketing -->
+  <!-- Suitable for: Website header, LinkedIn, business cards -->
+  
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap');
+      
+      .logo-icon-stroke { stroke: #4F46E5; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .company-name { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 36px; font-weight: 700; fill: #0F172A; letter-spacing: -0.5px; }
+      .company-highlight { fill: #4F46E5; }
+    </style>
+  </defs>
+  
+  <!-- Logo Icon Container -->
+  <g transform="translate(10, 20)">
+    <!-- Left diagonal of A -->
+    <path d="M 13 42 L 25 8" class="logo-icon-stroke"/>
+    <!-- Right diagonal of A -->
+    <path d="M 37 42 L 25 8" class="logo-icon-stroke"/>
+    <!-- Crossbar -->
+    <line x1="17" y1="28" x2="33" y2="28" class="logo-icon-stroke"/>
+  </g>
+  
+  <!-- Company Name -->
+  <text x="70" y="72" class="company-name">Anjaya <tspan class="company-highlight">Systems</tspan></text>
+  
+  <!-- Optional: Tagline for full-width layouts -->
+  <!-- <text x="70" y="92" style="font-family: 'Inter', sans-serif; font-size: 11px; fill: #64748B; letter-spacing: 0.3px; text-transform: uppercase;">SOFTWARE SOLUTIONS</text> -->
+</svg>

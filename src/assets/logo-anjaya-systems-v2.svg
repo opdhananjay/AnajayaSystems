@@ -1,0 +1,24 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Alternative Design: Modern nested "A" with clean geometry -->
+  <!-- Primary color: #4F46E5 -->
+  
+  <!-- Outer square container for balance -->
+  <defs>
+    <style>
+      .logo-a { fill: none; stroke: #4F46E5; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  
+  <!-- Main "A" letter -->
+  <g class="logo-a">
+    <!-- Left stroke of A -->
+    <line x1="55" y1="155" x2="100" y2="35"/>
+    <!-- Right stroke of A -->
+    <line x1="145" y1="155" x2="100" y2="35"/>
+    <!-- Horizontal bar -->
+    <line x1="72" y1="105" x2="128" y2="105"/>
+  </g>
+  
+  <!-- Subtle geometric accent - small square in negative space -->
+  <rect x="98" y="48" width="4" height="4" fill="#4F46E5" opacity="0.3"/>
+</svg>

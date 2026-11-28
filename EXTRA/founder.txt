@@ -1,0 +1,60 @@
+<section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-section-warm" />
+        <div className="absolute inset-0 bg-dot-pattern opacity-20" />
+        <div className="absolute bottom-0 left-[10%] w-[350px] h-[350px] bg-gradient-to-t from-primary-50/20 via-transparent to-transparent rounded-full blur-3xl" />
+        
+        <div className="container-custom relative z-10">
+          <SectionHeading
+            badge="Team"
+            title="Meet the founders"
+            subtitle="The engineers behind Anjaya Systems"
+          />
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            {founders.map((founder, index) => (
+              <motion.div
+                key={founder.name}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+              >
+                <div className="bg-white rounded-xl border border-gray-200/80 p-7 text-center h-full transition-all duration-200 hover:shadow-[0_4px_16px_-4px_rgba(0,0,0,0.08)] hover:border-gray-300/80">
+                  {/* Avatar */}
+                  <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-primary-600 flex items-center justify-center">
+                    <span className="text-xl font-bold text-white">
+                      {founder.name.split(' ').map(n => n[0]).join('')}
+                    </span>
+                  </div>
+                  
+                  <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                    {founder.name}
+                  </h3>
+                  <p className="text-sm text-primary-600 mb-4">{founder.role}</p>
+                  <p className="text-sm text-gray-600 mb-5 leading-relaxed">{founder.bio}</p>
+                  
+                  {/* Social Links */}
+                  <div className="flex justify-center gap-2">
+                    <a
+                      href={founder.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-all"
+                    >
+                      <Briefcase className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={founder.twitter}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-all"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>

@@ -1,0 +1,618 @@
+/**
+ * ============================================================================
+ * INDEX.CSS — Anjaya Systems design system (Tailwind v4)
+ * ============================================================================
+ *
+ * 1. Tokens (@theme)      colour, type, radius, shadow
+ * 2. Base                 page, headings, focus, selection
+ * 3. Components           container, section, eyebrow, buttons, cards,
+ *                         status badges, chips, UI frames, reveal motion
+ * 4. Legacy utilities     kept so older pages (About, Services, Contact)
+ *                         keep rendering until they are rebuilt
+ *
+ * Colour roles
+ *   ink       — text and the primary button. Deep navy, not pure black.
+ *   paper     — warm off-white page background (not stark white).
+ *   brand     — the indigo of the existing "A" logo mark (#4F46E5 = 500).
+ *               Used for links, focus, small accents. Never as a gradient.
+ *   marigold  — warm accent, used sparingly: eyebrows, one highlight per view.
+ *   status    — emerald (Available), brand (Early Access),
+ *               amber (In Development), slate (Coming Soon).
+ *
+ * Type
+ *   display   Bricolage Grotesque — headings only
+ *   sans      Instrument Sans     — body and UI
+ *   mono      IBM Plex Mono       — eyebrows, status labels, code-like detail
+ *
+ * Fonts are loaded from index.html with preconnect (not @import, which
+ * blocks rendering).
+ * ============================================================================
+ */
+
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * 1. TOKENS
+ * ------------------------------------------------------------------------- */
+@theme {
+  /* Ink — text, dark surfaces */
+  --color-ink-950: #0a1322;
+  --color-ink-900: #0f1b2d;
+  --color-ink-800: #1c2940;
+  --color-ink-700: #33415a;
+  --color-ink-600: #4b5871;
+  --color-ink-500: #5b667b; /* ≥4.5:1 on white, paper, paper-2 and paper-3 */
+  --color-ink-400: #98a1b2;
+
+  /* Paper — warm neutrals for backgrounds and borders */
+  --color-paper: #faf8f3;
+  --color-paper-2: #f3efe6;
+  --color-paper-3: #ebe5d8;
+  --color-line: #e6e0d4;
+  --color-line-strong: #d4ccbb;
+
+  /* Brand — the logo indigo. 500 is the exact logo colour. */
+  --color-primary-50: #f3f4ff;
+  --color-primary-100: #e8e9fe;
+  --color-primary-200: #d3d5fc;
+  --color-primary-300: #b1b3f8;
+  --color-primary-400: #8a8cf1;
+  --color-primary-500: #4f46e5;
+  --color-primary-600: #4338ca;
+  --color-primary-700: #3730a3;
+  --color-primary-800: #2f2a85;
+  --color-primary-900: #27245f;
+  --color-primary-950: #17153a;
+
+  /* Marigold — warm accent */
+  --color-marigold-50: #fdf6e8;
+  --color-marigold-100: #fae8c3;
+  --color-marigold-300: #f2bd62;
+  --color-marigold-500: #e08a1e;
+  --color-marigold-600: #b96d0f;
+  --color-marigold-700: #8d520c;
+
+  /* Legacy accent (older pages) */
+  --color-accent-500: #7c3aed;
+  --color-accent-600: #6d28d9;
+
+  /* Slate greys — kept for older pages */
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #0f172a;
+  --color-gray-950: #020617;
+
+  /* Type */
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.035em;
+
+  /* Radius */
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  /* Shadows — soft, warm-tinted, low */
+  --shadow-xs: 0 1px 2px rgba(15, 27, 45, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 27, 45, 0.06), 0 1px 2px rgba(15, 27, 45, 0.04);
+  --shadow-md: 0 4px 12px -2px rgba(15, 27, 45, 0.08), 0 2px 4px -2px rgba(15, 27, 45, 0.04);
+  --shadow-lg: 0 12px 28px -8px rgba(15, 27, 45, 0.14), 0 4px 8px -4px rgba(15, 27, 45, 0.05);
+  --shadow-xl: 0 28px 60px -20px rgba(15, 27, 45, 0.22), 0 8px 16px -8px rgba(15, 27, 45, 0.06);
+  --shadow-card: 0 1px 2px rgba(15, 27, 45, 0.04);
+  --shadow-card-hover: 0 10px 24px -10px rgba(15, 27, 45, 0.16);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 0.5s var(--ease-out-soft);
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-subtle-pulse: subtle-pulse 3s ease-in-out infinite;
+  --animate-blob: blob 8s infinite;
+
+  @keyframes slide-up {
+    0% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes subtle-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+  @keyframes blob {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -30px) scale(1.05); }
+    66% { transform: translate(-15px, 15px) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. BASE
+ * ------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: var(--tracking-tight);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  /* Let grid columns and fieldsets shrink on narrow phones. Without this a
+     single long unbreakable line (a truncated tagline, a nowrap button, the
+     browser's default fieldset min-width) widens the column past the screen
+     and content gets clipped at 320px. */
+  .grid > *,
+  fieldset {
+    min-width: 0;
+  }
+
+  /* Keep anchor targets clear of the sticky header */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background: var(--color-marigold-100);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. COMPONENTS
+ * ------------------------------------------------------------------------- */
+@layer components {
+  /* Layout ---------------------------------------------------------------- */
+  .container-site {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px)  { .container-site { padding-inline: 1.75rem; } }
+  @media (min-width: 1024px) { .container-site { padding-inline: 2.5rem; } }
+
+  /* Section rhythm: 80px mobile → 112px desktop */
+  .section {
+    padding-block: 5rem;
+  }
+  @media (min-width: 1024px) { .section { padding-block: 7rem; } }
+
+  .section-tight {
+    padding-block: 3.5rem;
+  }
+  @media (min-width: 1024px) { .section-tight { padding-block: 5rem; } }
+
+  /* Type ------------------------------------------------------------------ */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-marigold-700);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-marigold-500);
+  }
+  .eyebrow-plain::before { display: none; }
+
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-tighter);
+    color: var(--color-ink-950);
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tighter);
+    color: var(--color-ink-950);
+  }
+  .h-card {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--color-ink-950);
+  }
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    line-height: 1.65;
+    color: var(--color-ink-600);
+  }
+
+  /* Buttons --------------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;            /* 44px tap target */
+    padding: 0.625rem 1.125rem;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+      color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+  .btn-lg {
+    min-height: 3.125rem;
+    padding: 0.75rem 1.375rem;
+    font-size: 1rem;
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0.4375rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  /* Primary: ink. The main action on any view. */
+  .btn-primary {
+    background: var(--color-ink-900);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover { background: var(--color-ink-800); }
+
+  /* Secondary: white with border. */
+  .btn-secondary {
+    background: #fff;
+    color: var(--color-ink-900);
+    border-color: var(--color-line-strong);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-ink-400);
+    background: var(--color-paper);
+  }
+
+  /* On dark surfaces */
+  .btn-light {
+    background: #fff;
+    color: var(--color-ink-950);
+  }
+  .btn-light:hover { background: var(--color-paper-2); }
+  .btn-outline-light {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .btn-outline-light:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* WhatsApp — only rendered when a confirmed number is configured */
+  .btn-whatsapp {
+    background: #1f8f4e;
+    color: #fff;
+  }
+  .btn-whatsapp:hover { background: #18773f; }
+
+  /* Text link with arrow */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+    color: var(--color-primary-600);
+    text-underline-offset: 4px;
+  }
+  .link-arrow:hover { text-decoration: underline; }
+  .link-arrow svg { width: 1rem; height: 1rem; transition: transform 0.15s ease; }
+  .link-arrow:hover svg { transform: translateX(2px); }
+
+  /* Cards ----------------------------------------------------------------- */
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .card-interactive {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card-interactive:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  /* Icon tile used inside cards */
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: var(--color-paper-2);
+    color: var(--color-ink-800);
+    border: 1px solid var(--color-line);
+  }
+  .icon-tile svg { width: 1.25rem; height: 1.25rem; }
+
+  /* Product status badges -------------------------------------------------
+   * Usage: <span class="status status-available">Available</span>
+   * Always text + dot, never colour alone. */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    border: 1px solid;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .status-available    { color: #157347; background: #ecf8f1; border-color: #bfe6cf; }
+  .status-early-access { color: var(--color-primary-700); background: var(--color-primary-50); border-color: var(--color-primary-200); }
+  .status-in-development { color: #985208; background: #fdf4e4; border-color: #f2d6a6; }
+  .status-coming-soon  { color: var(--color-ink-600); background: var(--color-paper-2); border-color: var(--color-line-strong); }
+
+  /* Chips — tags such as target customers */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 6px;
+    background: var(--color-paper-2);
+    color: var(--color-ink-700);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  /* UI preview frame — wraps illustrative product mockups */
+  .ui-frame {
+    background: #fff;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+  }
+  .ui-frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+  .ui-frame-dots { display: flex; gap: 6px; }
+  .ui-frame-dots span {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--color-line-strong);
+  }
+
+  /* Forms -----------------------------------------------------------------
+   * 16px input text prevents iOS zoom-on-focus. 48px min height for touch. */
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-900);
+  }
+  .field-optional {
+    margin-left: 0.375rem;
+    font-weight: 400;
+    color: var(--color-ink-500);
+  }
+  .field-input {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6875rem 0.875rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
+    background: #fff;
+    color: var(--color-ink-950);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field-input::placeholder { color: var(--color-ink-400); }
+  .field-input:hover { border-color: var(--color-ink-400); }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px var(--color-primary-100);
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: #c2410c;
+    box-shadow: 0 0 0 3px #ffedd5;
+  }
+  select.field-input {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2369758b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+  textarea.field-input { min-height: 9rem; resize: vertical; }
+  .field-hint {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-500);
+  }
+  .field-error {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #c2410c;
+  }
+
+  /* Hairline section divider */
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+    border: 0;
+  }
+
+  /* Subtle grid paper texture for one or two surfaces only */
+  .bg-graph {
+    background-image:
+      linear-gradient(to right, rgba(15, 27, 45, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 27, 45, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Reveal on scroll — progressive enhancement.
+   * Content is visible without JS; useReveal() adds .is-pending first. */
+  .reveal.is-pending {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal {
+    transition: opacity 0.6s var(--ease-out-soft), transform 0.6s var(--ease-out-soft);
+  }
+
+  /* Page change fade (not applied to the first page load) */
+  .page-enter {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-control);
+    background: var(--color-ink-900);
+    color: #fff;
+    font-weight: 600;
+  }
+  .skip-link:focus { top: 1rem; }
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. LEGACY UTILITIES — used by About, Services, Contact, Portfolio.
+ *    Remove once those pages are rebuilt on the components above.
+ * ------------------------------------------------------------------------- */
+.section-padding { padding-top: 6rem; padding-bottom: 6rem; }
+@media (min-width: 768px)  { .section-padding { padding-top: 7rem; padding-bottom: 7rem; } }
+@media (min-width: 1024px) { .section-padding { padding-top: 8rem; padding-bottom: 8rem; } }
+
+.container-custom {
+  max-width: 76rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px)  { .container-custom { padding-left: 1.5rem; padding-right: 1.5rem; } }
+@media (min-width: 1024px) { .container-custom { padding-left: 2rem; padding-right: 2rem; } }
+
+.card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1); }
+.btn-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.text-balance { text-wrap: balance; }
+.gradient-text { color: var(--color-primary-600); }
+.border-subtle { border-color: rgba(0, 0, 0, 0.06); }
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.bg-dot-pattern {
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.bg-noise { position: relative; }
+.bg-section-light { background: var(--color-paper); }
+.bg-section-subtle { background: var(--color-paper-2); }
+.bg-section-warm { background: var(--color-paper); }
+.bg-radial-accent { background: var(--color-paper); }
+.bg-mesh-gradient { background: var(--color-paper); }
+.bg-diagonal-lines { background-image: none; }
+.bg-card-premium { background: #fff; }
+.bg-section-dark { background: var(--color-ink-950); }
+.bg-corner-accent::before { display: none; }
+
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-600 { animation-delay: 600ms; }

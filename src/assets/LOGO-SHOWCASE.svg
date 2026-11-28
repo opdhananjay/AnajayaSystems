@@ -1,0 +1,189 @@
+<svg viewBox="0 0 1400 1000" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo Showcase & Brand Guide Poster -->
+  <!-- Print-ready visual reference for all logo variations -->
+  
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+      
+      .bg { fill: #FFFFFF; }
+      .section-bg { fill: #F8FAFC; }
+      .title { font-family: 'Inter', sans-serif; font-size: 48px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 600; fill: #4F46E5; }
+      .heading { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; fill: #0F172A; }
+      .label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; fill: #64748B; text-transform: uppercase; letter-spacing: 0.5px; }
+      .text { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400; fill: #475569; }
+      .logo-stroke { stroke: #4F46E5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  
+  <!-- Main background -->
+  <rect width="1400" height="1000" class="bg"/>
+  
+  <!-- Header -->
+  <rect width="1400" height="80" fill="#0F172A"/>
+  <text x="40" y="55" class="title" fill="#FFFFFF">ANJAYA SYSTEMS</text>
+  <text x="40" y="72" class="text" fill="#94A3B8">Professional Logo Package & Brand Guidelines</text>
+  
+  <!-- SECTION 1: Primary Logo -->
+  <rect x="40" y="100" width="420" height="320" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="60" y="135" class="label">Primary Logo (Recommended)</text>
+  <text x="60" y="165" class="heading">V3 - Premium Edition</text>
+  
+  <!-- Logo display (v3) -->
+  <g transform="translate(130, 180)">
+    <line x1="0" y1="0" x2="80" y2="-160" class="logo-stroke" stroke-width="8"/>
+    <line x1="160" y1="0" x2="80" y2="-160" class="logo-stroke" stroke-width="8"/>
+    <line x1="40" y1="-53" x2="120" y2="-53" class="logo-stroke" stroke-width="8"/>
+  </g>
+  
+  <text x="60" y="385" class="text">• Bold geometric "A" symbol</text>
+  <text x="60" y="405" class="text">• Premium flat design</text>
+  
+  <!-- SECTION 2: Color Palette -->
+  <rect x="480" y="100" width="420" height="320" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="500" y="135" class="label">Color Palette</text>
+  <text x="500" y="165" class="heading">Official Colors</text>
+  
+  <!-- Primary color swatch -->
+  <rect x="500" y="190" width="60" height="60" rx="8" fill="#4F46E5"/>
+  <text x="575" y="210" class="text">Primary Indigo</text>
+  <text x="575" y="228" class="text">#4F46E5</text>
+  <text x="575" y="246" class="text">RGB(79, 70, 229)</text>
+  
+  <!-- Secondary color swatch -->
+  <rect x="500" y="270" width="60" height="60" rx="8" fill="#0F172A"/>
+  <text x="575" y="290" class="text">Dark Navy</text>
+  <text x="575" y="308" class="text">#0F172A</text>
+  <text x="575" y="326" class="text">RGB(15, 23, 42)</text>
+  
+  <!-- SECTION 3: Logo Variations -->
+  <rect x="920" y="100" width="440" height="320" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="940" y="135" class="label">Logo Variations</text>
+  
+  <!-- Icon only -->
+  <g transform="translate(960, 165)">
+    <line x1="0" y1="0" x2="30" y2="-60" class="logo-stroke" stroke-width="4"/>
+    <line x1="60" y1="0" x2="30" y2="-60" class="logo-stroke" stroke-width="4"/>
+    <line x1="15" y1="-20" x2="45" y2="-20" class="logo-stroke" stroke-width="4"/>
+  </g>
+  <text x="960" y="250" class="label">Icon Only</text>
+  
+  <!-- Horizontal logotype -->
+  <g transform="translate(1100, 200)">
+    <line x1="0" y1="0" x2="20" y2="-40" class="logo-stroke" stroke-width="2"/>
+    <line x1="40" y1="0" x2="20" y2="-40" class="logo-stroke" stroke-width="2"/>
+    <line x1="10" y1="-13" x2="30" y2="-13" class="logo-stroke" stroke-width="2"/>
+    <text x="60" y="-10" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; fill: #0F172A;">Anjaya <tspan fill="#4F46E5">Systems</tspan></text>
+  </g>
+  <text x="1100" y="250" class="label">Horizontal</text>
+  
+  <!-- Monochrome -->
+  <g transform="translate(1280, 165)">
+    <line x1="0" y1="0" x2="30" y2="-60" stroke="#0F172A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="60" y1="0" x2="30" y2="-60" stroke="#0F172A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="15" y1="-20" x2="45" y2="-20" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="1280" y="250" class="label">Monochrome</text>
+  
+  <!-- SECTION 4: Typography -->
+  <rect x="40" y="440" width="420" height="220" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="60" y="475" class="label">Typography</text>
+  <text x="60" y="505" class="heading">Recommended Fonts</text>
+  
+  <text x="60" y="535" style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A;">Inter - PRIMARY</text>
+  <text x="60" y="555" class="text">Clean, modern, web-optimized</text>
+  
+  <text x="60" y="590" style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; fill: #0F172A;">Manrope - ALTERNATIVE</text>
+  <text x="60" y="610" class="text">Rounded, friendly alternative</text>
+  
+  <text x="60" y="645" class="text">Always use 700+ weight (bold)</text>
+  
+  <!-- SECTION 5: Use Cases -->
+  <rect x="480" y="440" width="420" height="220" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="500" y="475" class="label">Primary Applications</text>
+  <text x="500" y="505" class="heading">Where to Use</text>
+  
+  <text x="500" y="535" class="text">✓ Website header & favicon</text>
+  <text x="500" y="560" class="text">✓ LinkedIn profile & banner</text>
+  <text x="500" y="585" class="text">✓ Business cards & email signature</text>
+  <text x="500" y="610" class="text">✓ Mobile app icons</text>
+  <text x="500" y="635" class="text">✓ Social media profiles</text>
+  
+  <!-- SECTION 6: Design Philosophy -->
+  <rect x="920" y="440" width="440" height="220" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="940" y="475" class="label">Design Philosophy</text>
+  <text x="940" y="505" class="heading">Brand Values</text>
+  
+  <text x="940" y="535" class="text">✓ Minimal & Modern</text>
+  <text x="940" y="560" class="text">✓ Premium & Professional</text>
+  <text x="940" y="585" class="text">✓ Geometric & Clean</text>
+  <text x="940" y="610" class="text">✓ Flat Design (No Effects)</text>
+  <text x="940" y="635" class="text">✓ Tech-Forward & Trustworthy</text>
+  
+  <!-- SECTION 7: Spacing & Sizing -->
+  <rect x="40" y="680" width="630" height="240" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="60" y="715" class="label">Sizing Guidelines</text>
+  <text x="60" y="745" class="heading">Recommended Sizes</text>
+  
+  <!-- Size boxes -->
+  <g>
+    <!-- Website -->
+    <rect x="60" y="770" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <text x="100" y="815" style="font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; text-anchor: middle;">Web Header</text>
+    <text x="100" y="832" style="font-family: 'Inter', sans-serif; font-size: 9px; fill: #64748B; text-anchor: middle;">150-200px</text>
+    
+    <!-- App -->
+    <rect x="165" y="770" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <text x="205" y="815" style="font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; text-anchor: middle;">App Icon</text>
+    <text x="205" y="832" style="font-family: 'Inter', sans-serif; font-size: 9px; fill: #64748B; text-anchor: middle;">192x192px</text>
+    
+    <!-- Favicon -->
+    <rect x="270" y="770" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <text x="310" y="815" style="font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; text-anchor: middle;">Favicon</text>
+    <text x="310" y="832" style="font-family: 'Inter', sans-serif; font-size: 9px; fill: #64748B; text-anchor: middle;">32x32px</text>
+    
+    <!-- Business Card -->
+    <rect x="375" y="770" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <text x="415" y="815" style="font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; text-anchor: middle;">Business Card</text>
+    <text x="415" y="832" style="font-family: 'Inter', sans-serif; font-size: 9px; fill: #64748B; text-anchor: middle;">20-25mm</text>
+    
+    <!-- LinkedIn -->
+    <rect x="480" y="770" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <text x="520" y="815" style="font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; text-anchor: middle;">LinkedIn</text>
+    <text x="520" y="832" style="font-family: 'Inter', sans-serif; font-size: 9px; fill: #64748B; text-anchor: middle;">1200x627px</text>
+    
+    <!-- Email Sig -->
+    <rect x="585" y="770" width="80" height="80" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <text x="625" y="815" style="font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; fill: #0F172A; text-anchor: middle;">Email Sig</text>
+    <text x="625" y="832" style="font-family: 'Inter', sans-serif; font-size: 9px; fill: #64748B; text-anchor: middle;">120-150px</text>
+  </g>
+  
+  <!-- SECTION 8: DO's and DON'Ts -->
+  <rect x="700" y="680" width="660" height="240" rx="12" class="section-bg" stroke="#E2E8F0" stroke-width="2"/>
+  
+  <text x="720" y="715" class="label">Best Practices</text>
+  
+  <!-- DO's -->
+  <text x="720" y="750" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; fill: #22C55E;">✓ DO</text>
+  <text x="780" y="750" class="text">Use official colors (#4F46E5, #0F172A)</text>
+  <text x="780" y="770" class="text">Maintain clear space around logo</text>
+  <text x="780" y="790" class="text">Scale proportionally</text>
+  
+  <!-- DON'Ts -->
+  <text x="720" y="830" style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; fill: #EF4444;">✗ DON'T</text>
+  <text x="780" y="830" class="text">Add effects, gradients, or shadows</text>
+  <text x="780" y="850" class="text">Distort, rotate, or skew the logo</text>
+  <text x="780" y="870" class="text">Change colors without approval</text>
+  
+  <!-- Footer -->
+  <rect x="0" y="940" width="1400" height="60" fill="#0F172A"/>
+  <text x="40" y="967" style="font-family: 'Inter', sans-serif; font-size: 13px; fill: #94A3B8;">Logo Design © 2026 Anjaya Systems | All variations available in /public/ directory | Full guidelines: LOGO-GUIDELINES.md</text>
+</svg>
